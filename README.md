@@ -40,12 +40,6 @@ Para gerar uma build, confira se o perfil ativo inclui `Ilha.unity` como primeir
 
 As versões podem ser consultadas no [manifesto](Packages/manifest.json) e no [registro de dependências resolvidas](Packages/packages-lock.json).
 
-## Testes e limitações
-
-Durante o desenvolvimento, encontrei dificuldades de configuração e compatibilidade com o Meta XR Simulator. Ajustei os pacotes e fiz testes alternativos no editor da Unity.
-
-A revisão do repositório confirmou as referências da cena e os componentes de interação nos dois objetos. A execução no simulador e em um headset ainda precisa ser conferida após a alteração da lista de cenas.
-
 ## Autor
 
 [Tiago Lauriano Copelli](https://github.com/tiagocopelli)
