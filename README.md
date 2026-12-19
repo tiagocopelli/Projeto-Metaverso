@@ -1,58 +1,51 @@
-Projeto Metaverso Avançado — Ilha Medieval
+# Ilha Medieval · Realidade virtual com Unity e Meta XR
 
+Uma ilha rochosa com um cais de madeira, uma construção medieval e dois objetos que o visitante pode manipular em realidade virtual. Desenvolvi a cena na Unity como atividade de **Metaverso Avançado** da capacitação em Web3.
 
-Este projeto foi desenvolvido como atividade Metaverso Avançado da capacitação em Web 3, utilizando a plataforma Unity para a criação de um ambiente virtual imersivo inspirado em uma ilha medieval.
+[![Vista da ilha no editor da Unity, com o cais à direita e a construção medieval ao centro](Ilha.png)](Ilha.png)
 
-O cenário possui elementos característicos da era medieval, com construções, ambiente natural e objetos interativos em 3D. O usuário pode explorar o ambiente e interagir com modelos tridimensionais de armas medievais, como um machado e uma morgenstern, proporcionando uma experiência mais dinâmica e realista dentro do ambiente virtual.
+[Cena principal](Assets/Scenes/Ilha.unity) · [Modelos 3D](Assets/Modelos%203d/) · [Configuração XR](Assets/XR/) · [Dependências](Packages/manifest.json)
 
-O projeto busca criar uma experiência visual e interativa voltada ao entretenimento e à exploração em ambientes virtuais no contexto do metaverso.
-<br>
-Contexto e Objetivos
+## Interação na cena
 
-O objetivo do projeto foi desenvolver um ambiente virtual interativo dentro do conceito de metaverso, explorando recursos de realidade virtual e interação com objetos 3D.
+O exercício combina composição de cenário e interação com objetos 3D. A cena contém um conjunto de câmeras do Meta XR, rastreamento das mãos e dos controles esquerdo e direito e componentes do Interaction SDK.
 
-A proposta da ilha medieval foi criada com foco em entretenimento e imersão, permitindo que o usuário pudesse navegar pelo cenário e manipular objetos presentes no ambiente. O projeto também teve como finalidade ampliar os conhecimentos em desenvolvimento de ambientes virtuais, modelagem de interação e utilização de ferramentas de realidade virtual.
+| Objeto | Nome na hierarquia da Unity | O que verificar |
+| --- | --- | --- |
+| Machado | `Axe` | Selecionar, levantar, girar e soltar o objeto |
+| Maça medieval | `Medieval_morgenstern_low2 scene` | Repetir a manipulação e comparar a orientação do objeto na mão |
 
-Além disso, o trabalho contribuiu para o aprendizado sobre:
-<br>
-Desenvolvimento de cenários 3D;
-<br>
-Interação com objetos virtuais;
-<br>
-Configuração de ambientes VR;
-<br>
-Utilização do Meta XR SDK;
-<br>
-Implementação de sistemas de navegação e interação no metaverso.
-<br>
-<br>
-Processo de Criação e Dificuldades
+Os dois objetos têm o componente `Oculus.Interaction.Grabbable` habilitado. A configuração está na própria cena. Para estudar como a interação foi montada, selecione cada objeto na janela **Hierarchy** e examine os componentes no **Inspector**.
 
-O desenvolvimento do projeto foi realizado na Unity utilizando recursos de realidade virtual e assets 3D para composição do ambiente medieval.
+## Como abrir o projeto
 
-Durante a criação do cenário, foram adicionados elementos decorativos, estruturas medievais e modelos interativos para aumentar a imersão do usuário. Também foram configuradas interações nos objetos 3D, permitindo manipular o machado e a morgenstern dentro do ambiente virtual.
+1. Clone o repositório ou extraia o ZIP completo. Mantenha as pastas `Assets`, `Packages` e `ProjectSettings` juntas.
+2. No Unity Hub, adicione a pasta raiz do projeto e abra com a versão **6000.3.13f1**, registrada em [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt).
+3. Aguarde a importação dos recursos e a resolução dos pacotes. Confira o **Console** antes de iniciar a reprodução.
+4. Na janela **Project**, abra `Assets/Scenes/Ilha.unity`. Use a aba **Scene** para inspecionar o ambiente sem precisar iniciar uma sessão de realidade virtual.
+5. Para testar a manipulação, configure o dispositivo ou simulador XR e entre no modo **Play**. Confira o rastreamento das mãos ou dos controles antes de testar os objetos.
 
-Uma das principais dificuldades encontradas foi a utilização do simulador Meta XR Simulator. Durante os testes ocorreram problemas de configuração e compatibilidade no simulador, dificultando a execução e validação das interações em realidade virtual.
+Para gerar uma build, confira se o perfil ativo inclui `Ilha.unity` como primeira cena. A [lista global de cenas](ProjectSettings/EditorBuildSettings.asset) aponta para essa cena.
 
-Para contornar parte desses problemas, foram realizados ajustes nas configurações do projeto, atualização de pacotes e testes alternativos diretamente no ambiente da Unity. Apesar das dificuldades, o projeto foi concluído com sucesso, permitindo a criação de um ambiente funcional e interativo no contexto do metaverso.
-<br>
-<br>
-Tecnologias Utilizadas
-<br>
-Unity
-<br>
-Meta XR SDK
-<br>
-Meta XR Simulator
-<br>
-Modelos 3D
-<br>
-Ambiente Virtual em Realidade Virtual (VR)
-<br>
-Imagem do projeto
-<br>
-<br>
-![Ambiente VR](https://github.com/tiagocopelli/Projeto-Metaverso/blob/main/Ilha.png?raw=true)
-<br>
-<br>
-<br>
+## Versões do projeto
+
+| Componente | Versão |
+| --- | --- |
+| Unity Editor | 6000.3.13f1 |
+| Meta XR All-in-One SDK | 201.0.0 |
+| Universal Render Pipeline | 17.3.0 |
+| Input System | 1.19.0 |
+| Unity OpenXR | 1.16.1 |
+| Unity Meta OpenXR | 2.5.0 |
+
+As versões podem ser consultadas no [manifesto](Packages/manifest.json) e no [registro de dependências resolvidas](Packages/packages-lock.json).
+
+## Testes e limitações
+
+Durante o desenvolvimento, encontrei dificuldades de configuração e compatibilidade com o Meta XR Simulator. Ajustei os pacotes e fiz testes alternativos no editor da Unity.
+
+A revisão do repositório confirmou as referências da cena e os componentes de interação nos dois objetos. A execução no simulador e em um headset ainda precisa ser conferida após a alteração da lista de cenas.
+
+## Autor
+
+[Tiago Lauriano Copelli](https://github.com/tiagocopelli)
